@@ -1,4 +1,4 @@
-# Ghost 1.0.0
+# Ghost 1.1.0
 
 Kraden Labs · Windows x64
 
