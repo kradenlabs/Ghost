@@ -1,27 +1,27 @@
 <!doctype html><html lang="en"><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>Ghost</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#121317;color:#f5f5ff;font:14px 'Segoe UI Variable Text','Segoe UI',sans-serif;display:flex;height:100vh;overflow:hidden;color-scheme:dark;user-select:none;--muted:#a2a3b6;--line:#2a2b38;--accent:#b4a1ff;--green:#57dfbc}
+body{margin:0;background:#131313;color:#f6f6f6;font:14px 'Segoe UI Variable Text','Segoe UI',sans-serif;display:flex;height:100vh;overflow:hidden;color-scheme:dark;user-select:none;--muted:#a4a4a4;--line:#2c2c2c;--accent:#acacac;--green:#ababab}
 
-button,input,select{font:inherit;color:inherit;background:#292a32;border:0;border-radius:6px;padding:8px 12px;min-width:0}
+button,input,select{font:inherit;color:inherit;background:#2a2a2a;border:0;border-radius:6px;padding:8px 12px;min-width:0}
 button,select{cursor:pointer}
 button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:550;transition:.18s;white-space:nowrap}
-button:hover{background:#353640;}
+button:hover{background:#373737;}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.42;pointer-events:none}
-button.primary{color:#141022;background:#b9a6ff;font-weight:650}
-button.primary:hover{background:#d2c5ff;}
+button.primary{color:#121212;background:#b0b0b0;font-weight:650}
+button.primary:hover{background:#cccccc;}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .entry:focus-visible{outline-offset:-2px}
 
 svg{vertical-align:middle;flex-shrink:0}
-aside{width:192px;flex:none;background:#191a20;display:flex;flex-direction:column;padding:18px 10px 14px;overflow:auto}
+aside{width:192px;flex:none;background:#1a1a1a;display:flex;flex-direction:column;padding:18px 10px 14px;overflow:auto}
 #brand{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:700;letter-spacing:-.9px;padding:0 10px 16px}
-aside button{width:100%;border:0;background:none;color:#b1b1c2;justify-content:flex-start;gap:12px;padding:8px 10px;margin:1px 0;font-weight:500}
-aside button.active{background:#302b43;color:#c5b6ff}
-aside small{display:block;color:#828499;font-size:10px;letter-spacing:1.55px;font-weight:650;margin:18px 10px 6px}
+aside button{width:100%;border:0;background:none;color:#b2b2b2;justify-content:flex-start;gap:12px;padding:8px 10px;margin:1px 0;font-weight:500}
+aside button.active{background:#2e2e2e;color:#bebebe}
+aside small{display:block;color:#858585;font-size:10px;letter-spacing:1.55px;font-weight:650;margin:18px 10px 6px}
 #foot{margin-top:auto;padding:12px 0 0;color:var(--muted);font-size:12px;line-height:1.9}
-#foot b{font-size:13px;color:#dadbe8}
+#foot b{font-size:13px;color:#dcdcdc}
 main{flex:1;overflow:auto;min-width:0;padding:20px 24px 24px;scrollbar-gutter:stable}
 #page{max-width:1370px;margin:auto;animation:enter .24s ease-out}
 @keyframes enter{from{opacity:.3;transform:translateY(4px)}
@@ -38,7 +38,7 @@ p{line-height:1.6;margin-top:5px;font-size:13px}
 .live{color:var(--green);font-size:12px;display:inline-flex;align-items:center;gap:7px}
 .live:before{content:'';width:7px;height:7px;background:currentColor;border-radius:50%}
 .square{padding:9px}
-.card,.scan,dialog{background:#1b1c22;border:0;border-radius:8px;padding:16px}
+.card,.scan,dialog{background:#1c1c1c;border:0;border-radius:8px;padding:16px}
 
 .scan{margin-bottom:14px}
 .scan .flex{margin-top:14px}
@@ -51,7 +51,7 @@ p{line-height:1.6;margin-top:5px;font-size:13px}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{min-width:0}
-.tag{color:#c6bbff;background:#2c2643;border-radius:6px;padding:3px 6px;font-size:12px}
+.tag{color:#c2c2c2;background:#292929;border-radius:6px;padding:3px 6px;font-size:12px}
 .ring{position:relative;width:134px;height:134px;flex:none;display:grid;place-items:center}
 .ring div{position:absolute;text-align:center}
 .ring strong,.big{font-size:27px;font-weight:600;letter-spacing:-1px}
@@ -63,14 +63,14 @@ p{line-height:1.6;margin-top:5px;font-size:13px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px}
 .link{background:none;color:var(--accent);font-size:13px;border:none;padding:5px}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tools button{padding:12px;justify-content:flex-start;gap:12px;text-align:left;background:#1b1c22;border-radius:7px}
-.tools button:hover,.entry:hover{background:#262730}
+.tools button{padding:12px;justify-content:flex-start;gap:12px;text-align:left;background:#1c1c1c;border-radius:7px}
+.tools button:hover,.entry:hover{background:#272727}
 .tools p{font-size:12px;margin:3px 0 0;font-weight:400}
 .tile{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;flex:none}
-.end{margin-left:auto;color:#88899f}
-.bar{height:7px;border-radius:6px;background:#2b2c39;overflow:hidden;display:flex}
+.end{margin-left:auto;color:#8a8a8a}
+.bar{height:7px;border-radius:6px;background:#2d2d2d;overflow:hidden;display:flex}
 .bar i{display:block;transition:width .5s;border-radius:5px}
-.busy{width:30%;background:#b3a0ff;animation:slide 1.6s infinite ease-in-out alternate}
+.busy{width:30%;background:#ababab;animation:slide 1.6s infinite ease-in-out alternate}
 @keyframes slide{to{transform:translateX(235%)}
 }
 .filters{display:grid;grid-template-columns:1fr 165px auto;gap:9px;margin:12px 0 8px}
@@ -78,27 +78,27 @@ p{line-height:1.6;margin-top:5px;font-size:13px}
 #extra label{font-size:12px;color:var(--muted);flex:1;min-width:110px}
 #extra input{width:100%;margin-top:6px;padding:8px;color:white}
  [hidden]{display:none!important}
-.table{border:0;border-radius:7px;overflow:clip;background:#191a20}
+.table{border:0;border-radius:7px;overflow:clip;background:#1a1a1a}
 .entry,.thead{display:grid;grid-template-columns:minmax(0,1fr) 108px 105px 118px;align-items:center;gap:12px;padding:8px 12px;font-size:13px}
-.thead{background:#24252c;color:#b7b7c8;position:sticky;top:-20px;z-index:2}
+.thead{background:#252525;color:#b8b8b8;position:sticky;top:-20px;z-index:2}
 .thead button{padding:0;border:0;background:none;justify-content:start}
-.entry{cursor:pointer;border-top:1px solid #262732}
+.entry{cursor:pointer;border-top:1px solid #282828}
 .entry p,.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .entry p{margin-top:2px;font-size:12px}
-.warning{color:#ffca83;background:#35291d;padding:12px;border-radius:6px;line-height:1.5}
+.warning{color:#d0d0d0;background:#2b2b2b;padding:12px;border-radius:6px;line-height:1.5}
 .entry .tag{justify-self:start}
 .pager{margin:9px 0;color:var(--muted);font-size:13px}
 .pager button{padding:7px 11px}
 dialog{color:inherit;width:510px;max-height:87vh;padding:18px}
-dialog::backdrop{background:#050611a8}
+dialog::backdrop{background:#070707a8}
 dialog .between{margin:12px 0}
 dialog h2,dialog p,dialog b{overflow-wrap:anywhere;user-select:text}
 dialog b{max-width:68%;font-weight:500;text-align:right}
-#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#343246;padding:10px 14px;border:0;border-radius:7px;z-index:10}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#343434;padding:10px 14px;border:0;border-radius:7px;z-index:10}
 .process{display:grid;grid-template-columns:1fr 85px 120px 24%;align-items:center;gap:18px;padding:9px 2px;border-bottom:1px solid var(--line)}
 .process:last-child{border:0}
 ::-webkit-scrollbar{width:9px}
-::-webkit-scrollbar-thumb{background:#393a49;border-radius:6px}
+::-webkit-scrollbar-thumb{background:#3b3b3b;border-radius:6px}
 
 @media(max-width:1050px){aside{width:183px;padding-inline:9px}
 main{padding-inline:16px}
@@ -110,8 +110,28 @@ main{padding-inline:16px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
 }
 
+/* Window chrome and a quieter visual language. */
+body{flex-direction:column;background:#191919;color:#e8e8e8;--muted:#9a9a9a;--line:#383838;--accent:#c4c4c4;--green:#b2b2b2}
+#titlebar{height:40px;flex:none;display:flex;background:#232323;border-bottom:1px solid #373737}
+#title-drag{display:flex;align-items:center;gap:9px;flex:1;padding:0 14px;font-size:12px;font-weight:600;letter-spacing:.1px}
+.title-mark{color:#b6b6b6;font-size:11px}.title-divider{width:1px;height:14px;background:#484848;margin:0 3px}.title-sub{font-weight:400;color:#9c9c9c}
+.window-controls{display:flex}.window-controls button{width:46px;height:39px;padding:0;border-radius:0;background:transparent;transition:background .1s}.window-controls button:hover{background:#3f3f3f}.window-controls .window-close:hover{background:#c42b1c}.window-controls button:active{transform:none}.window-controls svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1}
+#shell{display:flex;flex:1;min-height:0}aside{background:#232323;border-right:1px solid #373737;padding-top:20px}#brand{font-size:19px;letter-spacing:-.4px}aside button{color:#b3b3b3;border-radius:4px}aside button.active{background:#3a3a3a;color:#e7e7e7;box-shadow:inset 2px 0 #b6b6b6}aside small{color:#8b8b8b;letter-spacing:1px}
+main{background:#1b1b1b;padding-top:24px}.card,.scan,dialog,.tools button,.table{background:#252525;border:1px solid #373737;border-radius:5px}.tools button:hover,.entry:hover{background:#2f2f2f}button,input,select{background:#333333;border-radius:4px}button:hover{background:#3f3f3f}button.primary{background:#c3c3c3;color:#1f1f1f}button.primary:hover{background:#d5d5d5}.tag{background:#3b3b3b;color:#cecece;border-radius:3px}.thead{background:#2e2e2e;color:#bbbbbb}.entry{border-color:#373737}.bar{background:#393939}.busy{background:#b6b6b6}.tile{filter:saturate(.55)}#toast{background:#3c3c3c}
+.resize{position:fixed;z-index:20}.resize.n,.resize.s{height:5px;left:6px;right:6px;cursor:ns-resize}.resize.n{top:0}.resize.s{bottom:0}.resize.e,.resize.w{width:5px;top:6px;bottom:6px;cursor:ew-resize}.resize.e{right:0}.resize.w{left:0}.resize.ne,.resize.nw,.resize.se,.resize.sw{width:9px;height:9px}.resize.ne{top:0;right:0;cursor:nesw-resize}.resize.nw{top:0;left:0;cursor:nwse-resize}.resize.se{bottom:0;right:0;cursor:nwse-resize}.resize.sw{bottom:0;left:0;cursor:nesw-resize}body.maximized .resize{display:none}
+/* A denser, editorial desktop utility. */
+body{font-family:'Segoe UI Variable Text','Segoe UI',sans-serif;background:#191919;--muted:#979797;--accent:#c3c3c3;--green:#b5b5b5}
+#titlebar{background:#1b1b1b;border-color:#383838}#title-drag{text-transform:uppercase;letter-spacing:.09em;font-size:10px}.title-sub{letter-spacing:.03em;text-transform:none;font-size:11px}
+aside{width:208px;background:#1f1f1f;border-right:1px solid #3b3b3b;padding:24px 12px 14px}#brand{padding:0 10px 22px;gap:12px;font-size:19px;font-weight:650}#brand span{display:block;margin-top:3px;color:#848484;font-size:9px;font-weight:600;letter-spacing:.14em}aside small{font-size:9px;color:#7b7b7b;letter-spacing:.13em;margin:20px 10px 8px}aside button{height:35px;font-size:13px;gap:11px}aside button svg{width:16px;height:16px}aside button.active{background:#373737;color:#eaeaea;box-shadow:inset 2px 0 #c1c1c1}#foot{border-top:1px solid #393939;margin-top:auto;padding-top:14px;font-size:11px}
+main{background:#191919;padding:30px 34px 40px}#page{max-width:1340px;animation:none}h1{font-size:28px;font-weight:600;letter-spacing:-.035em}h2{font-size:18px;letter-spacing:-.02em}h3{font-size:15px}p{color:#979797}.head{border-bottom:1px solid #3b3b3b;padding-bottom:18px;margin-bottom:22px}.head h1{font-size:25px}
+button,input,select{border:1px solid #494949;background:#2c2c2c;border-radius:3px}button{font-weight:550}button:hover{background:#3b3b3b}button:active{transform:none}button.primary{border-color:#cacaca;background:#cacaca;color:#1f1f1f}button.primary:hover{background:#dbdbdb}.link{border:0;background:transparent;color:#c9c9c9}.link:hover{background:transparent;color:#ffffff}
+.overview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #404040;padding-bottom:24px;margin-bottom:24px}.overview-head p{margin-top:7px}.eyebrow,.section-index,.panel-label{font-size:10px;font-weight:700;letter-spacing:.13em;color:#8d8d8d}.eyebrow{margin-bottom:13px}.eyebrow span{color:#616161;padding:0 5px}.heading-dot{color:#bbbbbb}.overview-actions,.overview-actions .actions{display:flex;align-items:center;gap:8px}.overview-actions select{max-width:175px!important}.overview-actions .actions{margin:0}.overview-actions button{min-height:36px}
+.overview-grid{grid-template-columns:1fr 1fr;gap:0;border:1px solid #414141}.overview-grid .card{border:0;border-radius:0;background:#242424;padding:20px 22px;min-height:205px}.overview-grid .card+ .card{border-left:1px solid #414141}.panel-label{display:flex;justify-content:space-between;color:#8e8e8e;border-bottom:1px solid #3f3f3f;padding-bottom:12px;margin-bottom:17px}.panel-label span{color:#6e6e6e}.storage-heading{display:flex;align-items:center;justify-content:space-between}.storage-heading p{font-size:12px}.storage-percent{font-size:36px;font-weight:600;letter-spacing:-.05em;color:#e5e5e5}.storage-percent small{font-size:16px;color:#aaaaaa;margin-left:2px}.storage-track{height:6px;background:#474747;margin:18px 0}.storage-track i{display:block;height:100%;background:#b7b7b7}.storage-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.storage-stats span,.storage-stats b{display:block}.storage-stats span{font-size:11px;color:#969696;margin-bottom:4px}.storage-stats b{font-size:13px;font-weight:600}.memory-panel #memory h3 svg{display:none}.memory-panel #memory .big{font-size:27px}.live{color:#bcbcbc}
+.overview-section{margin-top:30px}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:12px}.section-index{display:block;margin-bottom:7px;color:#8b8b8b}.tools{grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #404040}.tools button{min-height:64px;padding:10px 12px 10px 2px;border:0;border-bottom:1px solid #404040;border-radius:0;background:transparent;gap:14px}.tools button:nth-child(odd){border-right:1px solid #404040;padding-right:18px}.tools button:nth-child(even){padding-left:18px}.tools button:hover{background:#2a2a2a}.tool-number{color:#818181;font:11px Consolas,monospace}.tile{color:#bababa!important;filter:none;width:25px}.tool-copy{min-width:0}.tool-copy strong{font-size:13px;font-weight:600}.tools p{font-size:11px;color:#8d8d8d;margin-top:4px}.end{color:#888888}.memory-list .process{padding:11px 4px}.process{border-color:#3f3f3f}.process b,.storage-stats b{font-variant-numeric:tabular-nums}
+.card,.scan,dialog,.table{background:#242424;border-color:#404040;border-radius:2px}.table{border-radius:2px}.thead{background:#313131;color:#b7b7b7;text-transform:uppercase;letter-spacing:.06em;font-size:10px}.entry{border-color:#3a3a3a;padding-top:11px;padding-bottom:11px}.tag{background:#373737;color:#c6c6c6}.pager{font-size:12px}.entry .tag{font-size:11px}.bar{background:#414141}.dot{border-radius:1px}.warning{border-radius:2px}dialog{padding:22px}#toast{border:1px solid #626262;border-radius:2px}
+@media(max-width:1050px){aside{width:185px}main{padding:24px 20px 35px}.overview-grid .card{padding:17px}.overview-actions{flex-wrap:wrap}.tools .end{display:inline-flex}}
 </style>
-<body><aside></aside><main></main><dialog></dialog><div id="toast" hidden></div>
+<body><header id="titlebar"><div id="title-drag"><span class="title-mark">●</span><span>Ghost</span><span class="title-divider"></span><span class="title-sub">Kraden Labs</span></div><div class="window-controls"><button aria-label="Minimize" title="Minimize" onclick="send('window-minimize')"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button><button id="maximize" aria-label="Maximize" title="Maximize" onclick="send('window-maximize')"><svg viewBox="0 0 12 12"><path d="M2 2h8v8H2z"/></svg></button><button class="window-close" aria-label="Close" title="Close" onclick="send('window-close')"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2L2 10"/></svg></button></div></header><div id="shell"><aside></aside><main></main></div><div id="resize-edges"><div class="resize n" data-direction="n"></div><div class="resize s" data-direction="s"></div><div class="resize e" data-direction="e"></div><div class="resize w" data-direction="w"></div><div class="resize ne" data-direction="ne"></div><div class="resize nw" data-direction="nw"></div><div class="resize se" data-direction="se"></div><div class="resize sw" data-direction="sw"></div></div><dialog></dialog><div id="toast" hidden></div>
 <script>
 const $=q=>document.querySelector(q), send=(cmd,data={})=>window.ipc.postMessage(JSON.stringify({cmd,...data})), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), num=n=>n.toLocaleString('en-US'), size=n=>{let i=Math.max(0,Math.min(5,Math.floor(Math.log(n||1)/Math.log(1024))));return +(n/1024**i).toFixed(i?2:0)+' '+['B','KB','MB','GB','TB','PB'][i]},date=n=>n?new Date(n-11644473600000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—'
 const paths={
@@ -132,11 +152,11 @@ info:'M12 2a10 10 0 1 0 .01 0M12 11v6m0-10v.5',pause:'M8 5v14m8-14v14',play:'M6 
 const icon=(k,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
 const ghost=`<path d="M12 112V58a52 52 0 0 1 104 0v54c-13 23-23-21-38 0-14 22-24-19-38 0-12 13-28 14-28 0" fill="#b6a5ff"/><g fill="#282049"><ellipse cx="45" cy="58" rx="8" ry="14"/><ellipse cx="83" cy="58" rx="8" ry="14"/></g>`
 
-const tools={large:['Large items','100 MB and up','#ac96ff'],hidden:['Hidden items','Files and folders','#64c6ff'],duplicates:['Duplicates','SHA-256 matches','#58dfbf'],temp:['Temporary','Temp files and data','#ffba7d'],cache:['Caches','App and system data','#ff91bf'],empty:['Empty folders','No contents','#83a4ff'],left:['Possible leftovers','Logs and backups','#e2acff']}
+const tools={large:['Large items','100 MB and up','#a2a2a2'],hidden:['Hidden items','Files and folders','#b5b5b5'],duplicates:['Duplicates','SHA-256 matches','#c0c0c0'],temp:['Temporary','Temp files and data','#c4c4c4'],cache:['Caches','App and system data','#acacac'],empty:['Empty folders','No contents','#a4a4a4'],left:['Possible leftovers','Logs and backups','#bdbdbd']}
 let page='home',kind='all',drives=[],drive=0,ram,historyRAM=[],summary=null,job='',paused=false,target='',offset=0,seq=0,sort='size',desc=true,timer,toastTimer,skipped=0
 function nav(){
 let item=(k,name)=>`<button class="${page===k||page==='results'&&(kind===k||k==='folder'&&!tools[kind])?'active':''}" onclick="go('${k}')">${icon(k)}${name}</button>`
-$('aside').innerHTML=`<div id="brand"><svg width="30" height="30" viewBox="0 0 128 128">${ghost}</svg>Ghost</div>${item('home','Overview')}${item('folder','File explorer')}${item('ram','Memory')}<small>DISCOVER</small>${Object.keys(tools).map(k=>item(k,tools[k][0])).join('')}<div id="foot"><button onclick="about()">${icon('info')}About Ghost</button><div style="padding:6px 10px 0"><b>Kraden Labs</b><br>Ghost v1.0.0</div></div>`
+$('aside').innerHTML=`<div id="brand"><svg width="27" height="27" viewBox="0 0 128 128">${ghost}</svg><div>Ghost<span>STORAGE UTILITY</span></div></div><small>WORKSPACE</small>${item('home','Overview')}${item('folder','File explorer')}${item('ram','Memory')}<small>DISCOVER</small>${Object.keys(tools).map(k=>item(k,tools[k][0])).join('')}<div id="foot"><button onclick="about()">${icon('info')}About Ghost</button><div style="padding:6px 10px 0"><b>Kraden Labs</b><br>Ghost v1.0.0</div></div>`
 }
 function go(k){if(k==='home'||k==='ram')page=k;else{page='results';kind=k==='folder'?'all':k;offset=0;sort='size';desc=true}render()}
 const heading=(name,sub,extra='')=>`<div class="head"><div><h1>${name}</h1><p>${sub}</p></div><div class="flex">${extra}</div></div>`
@@ -144,17 +164,17 @@ const driveSelect=()=>`<select aria-label="Drive" style="max-width:205px" onchan
 function actions(){return `<div class="flex actions"><button class="primary" onclick="start(drives[drive].root)" ${drives[drive]?'':'disabled'}>${icon('scan')}Scan drive</button><button onclick="send('pick')">${icon('folder')}Choose folder</button></div>`}
 function disk(){let d=drives[drive];if(!d)return '<div class="card">Waiting for drive statistics…</div>'
 let used=d.total-d.free,pct=100*used/d.total
-return `<div class="card"><div class="between"><h3 class="flex">${icon('drive')}Drive usage</h3><span class="tag">${esc(d.root.slice(0,2))}</span></div><div class="disk"><div class="ring"><svg width="134" height="134" viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="none" stroke="#313143" stroke-width="13"/><circle cx="70" cy="70" r="60" fill="none" stroke="#af97ff" stroke-width="13" stroke-linecap="butt" stroke-dasharray="${pct*3.77} 378" transform="rotate(-90 70 70)"/></svg><div><strong>${Math.round(pct)}%</strong><p>Used</p></div></div><div class="legend">${['Used','Free','Capacity'].map((l,i)=>`<div class="between"><span class="muted">${i<2?dot(i?'#49495f':'#af97ff'):''}${l}</span><b>${size([used,d.free,d.total][i])}</b></div>`).join('')}</div></div></div>`}
+return `<div class="card storage-panel"><div class="panel-label">STORAGE <span>01</span></div><div class="storage-heading"><div><h3>Drive usage</h3><p>${esc(d.name||'Local disk')} · ${esc(d.root)}</p></div><span class="storage-percent">${Math.round(pct)}<small>%</small></span></div><div class="storage-track"><i style="width:${pct}%"></i></div><div class="storage-stats"><div><span>Used</span><b>${size(used)}</b></div><div><span>Available</span><b>${size(d.free)}</b></div><div><span>Capacity</span><b>${size(d.total)}</b></div></div></div>`}
 const dot=c=>`<i class="dot" style="background:${c}"></i>`
 function memory(){
 if(!ram)return 'Reading memory…'
 let pct=Math.round(100*ram.used/ram.total),startX=400*(31-historyRAM.length)/30, points=historyRAM.map((v,i)=>[startX+400*i/30,59-56*v].join(',')).join(' ')
-return `<div class="between"><h3 class="flex">${icon('ram')}Memory</h3><span class="live">Live</span></div><div class="between" style="margin-top:14px"><div><span class="big">${size(ram.used)}</span> <span class="muted"> / ${size(ram.total)}</span></div><b style="color:var(--green)">${pct}%</b></div><svg style="width:100%;height:58px" viewBox="0 0 400 62" preserveAspectRatio="none"><polyline points="${points}" fill="none" stroke="#57dfbc" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="397" cy="${59-56*ram.used/ram.total}" r="3" fill="#57dfbc"/></svg><div class="between"><span class="muted">${size(ram.total-ram.used)} available</span>${page==='home'?`<button class="link" onclick="go('ram')">Processes ${icon('go',16)}</button>`:'Last '+Math.max(0,historyRAM.length-1)*2+' s'}</div>`
+return `<div class="between"><h3 class="flex">${icon('ram')}Memory</h3><span class="live">Live</span></div><div class="between" style="margin-top:14px"><div><span class="big">${size(ram.used)}</span> <span class="muted"> / ${size(ram.total)}</span></div><b style="color:var(--green)">${pct}%</b></div><svg style="width:100%;height:58px" viewBox="0 0 400 62" preserveAspectRatio="none"><polyline points="${points}" fill="none" stroke="#ababab" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="397" cy="${59-56*ram.used/ram.total}" r="3" fill="#ababab"/></svg><div class="between"><span class="muted">${size(ram.total-ram.used)} available</span>${page==='home'?`<button class="link" onclick="go('ram')">Processes ${icon('go',16)}</button>`:'Last '+Math.max(0,historyRAM.length-1)*2+' s'}</div>`
 }
-function breakdown(){let s=summary,colors=['#aa94ff','#55d7b7','#6ab3ff','#ffbf83','#f28bb2','#84869c']
+function breakdown(){let s=summary,colors=['#e0e0e0','#bcbcbc','#999999','#777777','#595959','#3f3f3f']
 return `<div class="card" style="margin-bottom:17px"><div class="between"><div class="ellipsis"><h3 class="ellipsis" title="${esc(s.root)}">${esc(s.root)}</h3><p>${num(s.items)} items · ${size(s.size)} logical size · ${num(skipped)} skipped</p></div><button class="link" onclick="go('folder')">Explore results ${icon('go')}</button></div><div class="bar" style="margin:15px 0;height:12px">${s.cats.map((n,i)=>`<i style="background:${colors[i]};width:${100*n/(s.size||1)}%"></i>`).join('')}</div><div class="flex" style="flex-wrap:wrap;font-size:12px;gap:12px">${['Images','Media','Archives','Documents','Apps & system','Other'].map((l,i)=>`<span>${dot(colors[i])}${l} &nbsp;${size(s.cats[i])}</span>`).join('')}</div></div>`}
 function overview(){
-return heading('Overview','',driveSelect()+`<button class="square" title="Refresh drives" onclick="send('refresh')">${icon('refresh')}</button>`+actions())+(summary?breakdown():'')+`<div class="grid">${disk()}<div class="card" id="memory">${memory()}</div></div><div class="between" style="margin:18px 0 8px"><h2>${summary?'Scan findings':'Quick access'}</h2><button class="link" onclick="go('folder')">File explorer ${icon('go',16)}</button></div><div class="tools">${Object.entries(tools).slice(0,summary?7:6).map(([k,[title,sub,c]])=>`<button onclick="go('${k}')"><span class="tile" style="color:${c}">${icon(k,20)}</span><div>${title}<p>${summary&&(k!=='duplicates'||summary.hashed)?num(summary.counts[k]||0)+' items':sub}</p></div><span class="end">${icon('arrow',15)}</span></button>`).join('')}</div><div class="between" style="margin:18px 0 6px"><h2>Top memory users</h2><button class="link" onclick="go('ram')">All processes ${icon('go',16)}</button></div><div id="top">${topMemory()}</div>`
+return `<div class="overview-head"><div><div class="eyebrow">YOUR SYSTEM <span>/</span> OVERVIEW</div><h1>Storage at a glance<span class="heading-dot">.</span></h1><p>Inspect your files and see what is using memory.</p></div><div class="overview-actions">${driveSelect()}<button class="square" aria-label="Refresh drives" title="Refresh drives" onclick="send('refresh')">${icon('refresh')}</button>${actions()}</div></div>`+(summary?breakdown():'')+`<div class="grid overview-grid">${disk()}<div class="card memory-panel"><div class="panel-label">SYSTEM <span>02</span></div><div id="memory">${memory()}</div></div></div><section class="overview-section"><div class="section-heading"><div><span class="section-index">01 / EXPLORE</span><h2>${summary?'Scan findings':'Find what matters'}</h2></div><button class="link" onclick="go('folder')">Open file explorer ${icon('go',16)}</button></div><div class="tools">${Object.entries(tools).map(([k,[title,sub]],i)=>`<button onclick="go('${k}')"><span class="tool-number">${String(i+1).padStart(2,'0')}</span><span class="tile">${icon(k,19)}</span><div class="tool-copy"><strong>${title}</strong><p>${summary&&(k!=='duplicates'||summary.hashed)?num(summary.counts[k]||0)+' items':sub}</p></div><span class="end">${icon('arrow',15)}</span></button>`).join('')}</div></section><section class="overview-section memory-list"><div class="section-heading"><div><span class="section-index">02 / PROCESSES</span><h2>Top memory users</h2></div><button class="link" onclick="go('ram')">All processes ${icon('go',16)}</button></div><div id="top">${topMemory()}</div></section>`
 }
 function topMemory(){
 if(!ram)return ''
@@ -186,7 +206,7 @@ send('query',{seq:++seq,offset,filter:{kind,term:val('term'),ext:val('ext'),min:
 function showRows(v){
 if(v.seq!==seq||!$('#rows'))return
 $('#pages').innerHTML=`<div class="between pager"><span>${v.count?num(offset+1)+'–'+num(offset+v.rows.length)+' of ':''}${num(v.count)} results</span><div class="flex"><button onclick="offset-=100;query()" ${offset?'':'disabled'}>Previous</button><button onclick="offset+=100;query()" ${offset+100<v.count?'':'disabled'}>Next</button></div></div>`
-$('#rows').innerHTML=v.rows.map(r=>`<div tabindex="0" class="entry" onclick="send('detail',{id:${r.id}})" onkeydown="if(event.key==='Enter')this.click()"><div class="flex"><span style="color:${r.dir?'#baa5ff':'#8d9cb7'}">${icon(r.dir?'folder':'file',19)}</span><div class="ellipsis" title="${esc(r.path)}">${esc(r.name)}<p>${kind==='duplicates'?'<span style="color:var(--green)">'+r.hash.slice(0,12)+' · </span>':''}${esc(r.path)}</p></div></div><span class="tag" style="${r.system||r.important?'color:#ffcb88;background:#382b21':''}">${r.system?'System':r.important?'Important':r.link?'Link':r.hidden?'Hidden':r.dir?'Folder':'File'}</span><span style="${kind==='cache'&&r.size>=104857600?'color:#ffcb88':''}">${r.link?'—':size(r.size)}</span><span class="muted">${date(r.date)}</span></div>`).join('')||'<div style="padding:42px;text-align:center" class="muted">No matching items in this scan.</div>'
+$('#rows').innerHTML=v.rows.map(r=>`<div tabindex="0" class="entry" onclick="send('detail',{id:${r.id}})" onkeydown="if(event.key==='Enter')this.click()"><div class="flex"><span style="color:${r.dir?'#b0b0b0':'#9b9b9b'}">${icon(r.dir?'folder':'file',19)}</span><div class="ellipsis" title="${esc(r.path)}">${esc(r.name)}<p>${kind==='duplicates'?'<span style="color:var(--green)">'+r.hash.slice(0,12)+' · </span>':''}${esc(r.path)}</p></div></div><span class="tag" style="${r.system||r.important?'color:#d1d1d1;background:#2d2d2d':''}">${r.system?'System':r.important?'Important':r.link?'Link':r.hidden?'Hidden':r.dir?'Folder':'File'}</span><span style="${kind==='cache'&&r.size>=104857600?'color:#d1d1d1':''}">${r.link?'—':size(r.size)}</span><span class="muted">${date(r.date)}</span></div>`).join('')||'<div style="padding:42px;text-align:center" class="muted">No matching items in this scan.</div>'
 }
 function modal(title,body){let d=$('dialog');d.innerHTML=`<div class="between" style="margin-top:0"><h2>${esc(title)}</h2><button class="square" onclick="$('dialog').close()">${icon('close')}</button></div>`+body;d.showModal()}
 function detail(r){
@@ -216,6 +236,9 @@ case 'rows':showRows(v);break
 case 'detail':detail(v.row);break
 case 'notice':toast(v.message)
 }}
+window.setMaximized=max=>{document.body.classList.toggle('maximized',max);const b=$('#maximize');b.title=b.ariaLabel=max?'Restore':'Maximize';b.innerHTML=max?'<svg viewBox="0 0 12 12"><path d="M4 3V1h7v7H9M1 4h7v7H1z"/></svg>':'<svg viewBox="0 0 12 12"><path d="M2 2h8v8H2z"/></svg>'}
+$('#title-drag').addEventListener('mousedown',e=>{if(e.button===0&&e.detail===1)send('window-drag')});$('#title-drag').addEventListener('dblclick',()=>send('window-maximize'))
+document.querySelectorAll('.resize').forEach(el=>el.addEventListener('mousedown',e=>{if(e.button===0)send('window-resize',{direction:el.dataset.direction})}))
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='f'){e.preventDefault();if(!$('#term')&&!$('#proc'))go('folder');($('#term')||$('#proc'))?.focus()}})
 render();send('refresh');setInterval(()=>send('ram'),2000);setInterval(()=>{if(job)send('poll')},240)
 </script></body></html>

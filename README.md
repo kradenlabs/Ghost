@@ -29,3 +29,7 @@ cargo test --release --locked -- --include-ignored --nocapture
 
 The executable is target/release/Ghost.exe. Tests create a small fixture under target and include an optional one-million-entry synthetic sort and search benchmark. Real drive throughput depends on the disk, filesystem, permissions and workload. The file index and SHA-256 candidate map scale with the number of items.
 
+
+## Installer
+
+`installer.iss` builds a per-user Windows x64 installer with Inno Setup. It expects `target/release/Ghost.exe` and `target/release/WebView2Loader.dll`. The latter is required for GNU builds; copy the x64 loader from the matching `webview2-com-sys` crate into that directory before compiling the installer. The installer creates a Start menu shortcut and an optional desktop shortcut. Microsoft Edge WebView2 Runtime must already be installed.

@@ -12,7 +12,7 @@ use tao::{
     dpi::LogicalSize,
     event::{Event, WindowEvent},
     event_loop::{ControlFlow, EventLoopBuilder},
-    window::{Icon, Theme, WindowBuilder},
+    window::{Icon, ResizeDirection, Theme, WindowBuilder},
 };
 use wry::{WebContext, WebViewBuilder};
 fn drives() -> Value {
@@ -47,6 +47,7 @@ fn main() {
         .unwrap();
     let window = WindowBuilder::new()
         .with_title("Ghost  ·  Kraden Labs")
+        .with_decorations(false)
         .with_theme(Some(Theme::Dark))
         .with_window_icon(Icon::from_rgba(image.rgba_data().to_vec(), 128, 128).ok())
         .with_inner_size(LogicalSize::new(1180., 790.))
@@ -178,6 +179,10 @@ fn main() {
             if let Ok(q) = serde_json::from_str::<Value>(req.body()) {
                 let p = state.lock().unwrap().clone();
                 match q["cmd"].as_str().unwrap_or("") {
+                    "window-drag" | "window-resize" | "window-minimize" | "window-maximize"
+                    | "window-close" => {
+                        let _ = ui.send_event(q);
+                    }
                     "refresh" | "ram" => {
                         let _ = mt.send(q["cmd"] == "refresh");
                     }
@@ -208,8 +213,39 @@ fn main() {
                 event: WindowEvent::CloseRequested,
                 ..
             } => *flow = ControlFlow::Exit,
-            Event::UserEvent(v) => {
-                let _ = web.evaluate_script(&format!("window.receive({v})"));
+            Event::UserEvent(v) => match v["cmd"].as_str().unwrap_or("") {
+                "window-drag" => {
+                    let _ = window.drag_window();
+                }
+                "window-resize" => {
+                    let direction = match v["direction"].as_str().unwrap_or("") {
+                        "n" => Some(ResizeDirection::North),
+                        "s" => Some(ResizeDirection::South),
+                        "e" => Some(ResizeDirection::East),
+                        "w" => Some(ResizeDirection::West),
+                        "ne" => Some(ResizeDirection::NorthEast),
+                        "nw" => Some(ResizeDirection::NorthWest),
+                        "se" => Some(ResizeDirection::SouthEast),
+                        "sw" => Some(ResizeDirection::SouthWest),
+                        _ => None,
+                    };
+                    if let Some(direction) = direction {
+                        let _ = window.drag_resize_window(direction);
+                    }
+                }
+                "window-minimize" => window.set_minimized(true),
+                "window-maximize" => window.set_maximized(!window.is_maximized()),
+                "window-close" => *flow = ControlFlow::Exit,
+                _ => {
+                    let _ = web.evaluate_script(&format!("window.receive({v})"));
+                }
+            },
+            Event::WindowEvent {
+                event: WindowEvent::Resized(_),
+                ..
+            } => {
+                let _ =
+                    web.evaluate_script(&format!("window.setMaximized({})", window.is_maximized()));
             }
             _ => {}
         }
