@@ -33,3 +33,19 @@ The executable is target/release/Ghost.exe. Tests create a small fixture under t
 ## Installer
 
 `installer.iss` builds a per-user Windows x64 installer with Inno Setup. It expects `target/release/Ghost.exe` and `target/release/WebView2Loader.dll`. The latter is required for GNU builds; copy the x64 loader from the matching `webview2-com-sys` crate into that directory before compiling the installer. The installer creates a Start menu shortcut and an optional desktop shortcut. Microsoft Edge WebView2 Runtime must already be installed.
+
+## Desktop UI and local packaging
+
+Overview pairs drive and memory usage. Use the drive menu to change volumes and the refresh button on the storage card to update capacity. Switching to Memory and back preserves the paused state and last progress report. In File explorer, use Filters to pick inclusive dates from the calendar or clear a date.
+
+The Windows x64 GNU toolchain is also supported. With MinGW-w64 on PATH and Inno Setup 6 installed, run the following from PowerShell.
+
+```powershell
+cargo +stable-x86_64-pc-windows-gnu test --release --locked -- --include-ignored
+cargo +stable-x86_64-pc-windows-gnu build --release --locked
+$sys = (cargo metadata --locked --format-version 1 | ConvertFrom-Json).packages | Where-Object name -eq 'webview2-com-sys'
+Copy-Item (Join-Path (Split-Path $sys.manifest_path) 'x64/WebView2Loader.dll') target/release
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss
+```
+
+Local installers under target/installer are unsigned. The manually triggered GitHub Actions workflow signs the executable and installer and verifies them before publishing a release tagged with the package version and run number. Configure WINDOWS_PFX_BASE64 and WINDOWS_PFX_PASSWORD as repository secrets. Inter Variable is embedded in src/font.css under the license in docs/Inter-LICENSE.txt.

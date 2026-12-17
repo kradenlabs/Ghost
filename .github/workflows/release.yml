@@ -1,0 +1,62 @@
+name: Windows release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check signing configuration
+        shell: pwsh
+        env:
+          PFX: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: |
+          if (!$env:PFX -or !$env:PASSWORD) {
+            throw 'Configure WINDOWS_PFX_BASE64 and WINDOWS_PFX_PASSWORD before releasing Ghost.'
+          }
+      - name: Test and build
+        shell: pwsh
+        run: |
+          cargo test --locked --release
+          if ($LASTEXITCODE) { exit 1 }
+          cargo build --locked --release
+          if ($LASTEXITCODE) { exit 1 }
+          $packages = (cargo metadata --locked --format-version 1 | ConvertFrom-Json).packages
+          $sys = $packages | Where-Object name -eq 'webview2-com-sys'
+          Copy-Item (Join-Path (Split-Path $sys.manifest_path) 'x64/WebView2Loader.dll') target/release
+          $version = ($packages | Where-Object name -eq 'Ghost').version
+          "BUILD=$version.$env:GITHUB_RUN_NUMBER" >> $env:GITHUB_ENV
+      - name: Sign executable and installer
+        shell: pwsh
+        env:
+          PFX: ${{ secrets.WINDOWS_PFX_BASE64 }}
+          PASSWORD: ${{ secrets.WINDOWS_PFX_PASSWORD }}
+        run: |
+          $tool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          $file = Join-Path $env:RUNNER_TEMP 'ghost.pfx'
+          [IO.File]::WriteAllBytes($file, [Convert]::FromBase64String($env:PFX))
+          try {
+            $cert = Import-PfxCertificate -FilePath $file -CertStoreLocation Cert:\CurrentUser\My -Password (ConvertTo-SecureString $env:PASSWORD -AsPlainText -Force)
+          } finally {
+            Remove-Item -LiteralPath $file
+          }
+          function Protect-GhostArtifact($path) {
+            & $tool.FullName sign /sha1 $cert.Thumbprint /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $path
+            if ($LASTEXITCODE) { throw "Signing failed for $path" }
+            & $tool.FullName verify /pa $path
+            if ($LASTEXITCODE) { throw "Verification failed for $path" }
+          }
+          Protect-GhostArtifact target/release/Ghost.exe
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppBuild=$env:BUILD" installer.iss
+          if ($LASTEXITCODE) { throw 'Installer compilation failed' }
+          Protect-GhostArtifact "target/installer/Ghost-Setup-$env:BUILD.exe"
+      - name: Publish verified installer
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$env:BUILD" "target/installer/Ghost-Setup-$env:BUILD.exe" --target $env:GITHUB_SHA --generate-notes

@@ -46,7 +46,7 @@ fn main() {
         .decode()
         .unwrap();
     let window = WindowBuilder::new()
-        .with_title("Ghost  ·  Kraden Labs")
+        .with_title("Ghost")
         .with_decorations(false)
         .with_theme(Some(Theme::Dark))
         .with_window_icon(Icon::from_rgba(image.rgba_data().to_vec(), 128, 128).ok())
@@ -168,8 +168,11 @@ fn main() {
             .join("Kraden Labs/Ghost/WebView"),
     ));
     let web = WebViewBuilder::new_with_web_context(&mut context)
-        .with_background_color((15, 16, 22, 255))
-        .with_html(include_str!("index.html"))
+        .with_background_color((22, 22, 26, 255))
+        .with_html(include_str!("index.html").replace(
+            "/* theme */",
+            concat!(include_str!("font.css"), include_str!("theme.css")),
+        ))
         .with_navigation_handler({
             let initial = std::sync::atomic::AtomicBool::new(true);
             move |_| initial.swap(false, Relaxed)

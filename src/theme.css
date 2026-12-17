@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  --base: #16161a;
+  --rail: #1c1c21;
+  --panel: #222228;
+  --control: #303037;
+  --hover: #393941;
+  --track: #404048;
+  --thumb: #676771;
+  --ink: #f3f2f7;
+  --muted: #b2b1bf;
+  --accent: #c2b3ff;
+  --bright: #d6ccff;
+  --green: var(--accent);
+  --scrim: #08080bb8;
+  --close: #ac3949;
+  --xs: 4px;
+  --sm: 8px;
+  --md: 12px;
+  --lg: 16px;
+  --xl: 24px;
+  --xxl: 32px;
+  --radius: 9px;
+  --card-radius: 16px;
+  --small: 12px;
+  --body: 14px;
+  --title: 26px;
+  --speed: 180ms;
+  --edge: 20px;
+}
